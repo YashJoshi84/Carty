@@ -3,7 +3,7 @@ import { useContext } from "react";
 import { CartContext } from "../context/CartContext";
 import { Link } from "react-router-dom";      
 import useDebounce from "../hooks/useDebounce";      
-import axios from "axios";
+
 import { getProducts } from "../services/api";
 
 function Products() {
@@ -22,7 +22,7 @@ function Products() {
 
   
   useEffect(() => {
-    getProducts().then((res) => setProducts(res.data));
+    getProducts().then((res) => setProducts(res.data.products || res.data));
   }, []);
 
     const filteredProducts = products
@@ -58,10 +58,9 @@ function Products() {
     style={{ padding: "10px", marginBottom: "20px" }}
     >   
     <option value="all">All</option>
-    <option value="electronics">Electronics</option>
-    <option value="jewelery">Jewelery</option>
-    <option value="men's clothing">Men</option>
-    <option value="women's clothing">Women</option>
+    {[...new Set(products.map(p => p.category))].map(cat => (
+      <option key={cat} value={cat}>{cat.charAt(0).toUpperCase() + cat.slice(1).replace('-', ' ')}</option>
+    ))}
     </select>
 
     <select
@@ -78,11 +77,11 @@ function Products() {
       {sortedProducts.map((item) => (
         <Link key={item.id} to={`/products/${item.id}`} style={{ textDecoration: "none", color: "black" }}>
           <div style={styles.card}>
-            <img src={item.image} alt={item.title} style={styles.image} />
+            <img src={item.thumbnail || item.image} alt={item.title} style={styles.image} />
             <h3>{item.title}</h3>
-            <p>₹{item.price}</p>
+            <p>${item.price}</p>
             <p style={styles.rating}>
-              {"⭐".repeat(Math.round(item.rating.rate))} {item.rating.rate}
+              {"⭐".repeat(Math.round(item.rating?.rate || item.rating || 0))} {item.rating?.rate || item.rating}
             </p>
             <button onClick={(e) => { e.preventDefault(); e.stopPropagation(); addToCart(item); }} style={styles.button}>
                Add to Cart

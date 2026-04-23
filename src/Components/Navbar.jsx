@@ -7,7 +7,7 @@ function Navbar() {
   return (
     <nav style={styles.nav}>
       <Link to="/" style={{ textDecoration: "none", color: "inherit" }}>
-        <h2 style={styles.logo}>FlipAzon</h2>
+        <h2 style={styles.logo}>Carty</h2>
       </Link>
       <div style={styles.links}>
         <Link to="/" style={styles.link}>Home</Link>

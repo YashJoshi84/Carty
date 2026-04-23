@@ -15,10 +15,10 @@ function Cart() {
       ) : (
         cart.map((item) => (
           <div key={item.id} style={styles.card}>
-            <img src={item.image} alt={item.title} style={styles.image} />
+            <img src={item.thumbnail || item.image} alt={item.title} style={styles.image} />
             <div style={{ flex: 1 }}>
               <h3>{item.title}</h3>
-              <p>₹{item.price} × {item.quantity} = <strong>₹{(item.price * item.quantity).toFixed(2)}</strong></p>
+              <p>${item.price} × {item.quantity} = <strong>${(item.price * item.quantity).toFixed(2)}</strong></p>
             </div>
             <div style={styles.qtyControls}>
               <button onClick={() => updateQuantity(item.id, -1)} style={styles.qtyBtn}>−</button>
@@ -31,7 +31,7 @@ function Cart() {
           </div>
         ))
       )}
-      <h2 style={{ marginTop: "20px" }}>Total: ₹{total.toFixed(2)}</h2>
+      <h2 style={{ marginTop: "20px" }}>Total: ${total.toFixed(2)}</h2>
       <Link to="/checkout">
         <button style={styles.checkoutBtn}>Proceed to Checkout</button>
       </Link>

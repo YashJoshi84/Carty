@@ -11,9 +11,9 @@ function Checkout() {
     <div style={{ padding: "20px" }}>
       <h1>Checkout</h1>
 
-      <p>Subtotal: ₹{total.toFixed(2)}</p>
-      <p>Tax: ₹{tax.toFixed(2)}</p>
-      <h2>Total: ₹{(total + tax).toFixed(2)}</h2>
+      <p>Subtotal: ${total.toFixed(2)}</p>
+      <p>Tax: ${tax.toFixed(2)}</p>
+      <h2>Total: ${(total + tax).toFixed(2)}</h2>
       <button>Place Order</button>
     </div>
   );

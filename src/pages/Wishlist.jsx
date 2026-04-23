@@ -14,7 +14,7 @@ function Wishlist() {
         wishlist.map((item) => (
           <div key={item.id}>
             <h3>{item.title}</h3>
-            <p>₹{item.price}</p>
+            <p>${item.price}</p>
             <button onClick={() => removeFromWishlist(item.id)} style={{ marginTop: "10px", padding: "8px 12px", border: "none", background: "#222", color: "#fff", cursor: "pointer" }} >
               Dislike 💔
             </button>

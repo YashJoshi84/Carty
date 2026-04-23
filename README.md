@@ -1,4 +1,4 @@
-# 🛒 FlipAzon
+# 🛒 Carty
 
 A modern e-commerce web application built with **React** and **Vite**, powered by the [FakeStore API](https://fakestoreapi.com/). Browse products, manage your cart, save items to your wishlist, and proceed to checkout — all in a fast, responsive UI.
 
@@ -65,8 +65,8 @@ src/
 
 ```bash
 # Clone the repository
-git clone https://github.com/sarthak1757/FlipAzon.git
-cd FlipAzon
+git clone https://github.com/sarthak1757/Carty.git
+cd Carty
 
 # Install dependencies
 npm install

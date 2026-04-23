@@ -1,11 +1,8 @@
 import axios from "axios";
 
 const API = axios.create({
-  baseURL: "https://fakestoreapi.com"
+  baseURL: "https://dummyjson.com"
 });
 
-// Get all products
-export const getProducts = () => API.get("/products");
-
-// Get single product
+export const getProducts = () => API.get("/products?limit=0");
 export const getProductById = (id) => API.get(`/products/${id}`);
